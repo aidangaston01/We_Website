@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aidan ♥ Olivia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b1440">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236aa8ff'/%3E%3Cstop offset='1' stop-color='%23b36bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140f33; --bg2:#1d1650; --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.11); --line:rgba(190,170,255,.22);
+  --ink:#f4f0ff; --mute:#b9b0e0; --blue:#6aa8ff; --blue2:#3d6bff; --purple:#b36bff; --purple2:#8a3dff; --pink:#ff7ad9;
+  --aidan:#6aa8ff; --olivia:#c58bff; --grad:linear-gradient(135deg,#6aa8ff,#b36bff);
+  --r:22px; --shadow:0 18px 50px rgba(8,4,30,.55);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(900px 600px at 10% -10%,rgba(106,168,255,.30),transparent 60%),radial-gradient(900px 700px at 100% 10%,rgba(179,107,255,.32),transparent 60%),radial-gradient(800px 600px at 50% 110%,rgba(255,122,217,.14),transparent 60%),linear-gradient(180deg,#140f33,#1b1245 50%,#140f33) fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+[hidden]{display:none!important}
+
+/* floating hearts */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i{position:absolute;bottom:-60px;font-style:normal;opacity:.0;animation:float linear infinite;filter:drop-shadow(0 4px 10px rgba(179,107,255,.4))}
+@keyframes float{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}10%{opacity:.55}90%{opacity:.45}100%{transform:translateY(-115vh) rotate(25deg) scale(1.15);opacity:0}}
+main,header,nav,footer,.gate{position:relative;z-index:1}
+
+/* gate */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gcard{width:min(460px,100%);background:rgba(30,22,80,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:30px;padding:34px 28px;text-align:center;box-shadow:var(--shadow)}
+.bigheart{font-size:64px;line-height:1;display:inline-block;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.1)}}
+.script{font-family:"Pacifico",cursive;font-weight:400;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gcard h1{font-size:42px;margin:10px 0 4px;line-height:1.2}
+.gcard p{color:var(--mute);margin:0 0 20px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+.who button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;cursor:pointer;transition:.2s}
+.who button.on{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(140,90,255,.45)}
+.who button[data-p=Aidan]:not(.on):hover{border-color:var(--aidan)}.who button[data-p=Olivia]:not(.on):hover{border-color:var(--olivia)}
+label{display:grid;gap:6px;text-align:left;font-size:14px;font-weight:700;color:var(--mute)}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,6,35,.55);outline:none;transition:border-color .15s,box-shadow .15s;font-size:16px}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(179,107,255,.22)}
+input::placeholder,textarea::placeholder{color:#8a82b4}
+select option{background:#1d1650}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(140,90,255,.4);transition:transform .12s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:default}
+.ghost{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:700;cursor:pointer;color:var(--mute)}
+.ghost:hover{color:var(--ink);border-color:var(--purple)}
+.err{color:#ff9bb8;font-weight:700;min-height:22px;margin:10px 0 0;font-size:14px}
+.gcard .full{width:100%;margin-top:14px}
+.gcard details{margin-top:18px;text-align:left;color:var(--mute);font-size:14px}
+.gcard summary{cursor:pointer;font-weight:700}
+
+/* header */
+header{padding:26px 0 10px;text-align:center}
+.title{font-size:clamp(40px,7vw,72px);margin:0;line-height:1.25}
+.title .h{display:inline-block;-webkit-text-fill-color:initial;color:var(--pink);animation:beat 1.6s ease-in-out infinite;margin:0 .15em}
+.sub{color:var(--mute);margin:4px 0 0;font-weight:700;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.days{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);cursor:pointer;color:var(--ink);font-weight:800}
+.me{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.me b{padding:2px 10px;border-radius:999px;color:#fff}
+.me b.Aidan{background:var(--aidan)}.me b.Olivia{background:var(--olivia)}
+nav{position:sticky;top:0;z-index:5;padding:10px 0;background:rgba(20,15,51,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--mute);font-weight:800;padding:9px 16px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink);border-color:var(--line)}
+.tabs a.on{background:var(--grad);color:#fff}
+.sync{position:absolute;right:max(16px,4vw);top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.sync{display:none}.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs a{padding:8px 12px;font-size:15px}}
+
+/* sections */
+main{padding:24px 0 80px}
+section{margin:0 0 34px;scroll-margin-top:80px}
+h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 4px;display:flex;align-items:center;gap:12px;font-weight:900}
+h2 .script{font-size:1.05em}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+h3{margin:0 0 12px;font-size:18px;font-weight:900}
+
+/* gallery */
+.gal{columns:3 260px;column-gap:18px}
+.pol{break-inside:avoid;margin:0 0 18px;background:#fbf8ff;color:#2b2260;padding:10px 10px 12px;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:rotate(var(--rot));transition:transform .25s,box-shadow .25s;cursor:pointer;position:relative}
+.pol:hover{transform:rotate(0) scale(1.03);box-shadow:0 20px 50px rgba(120,70,255,.5);z-index:2}
+.pol img{width:100%;display:block;border-radius:6px;background:#e9e3ff;min-height:120px;object-fit:cover}
+.pol figcaption{font-family:"Pacifico",cursive;font-size:17px;text-align:center;padding:8px 4px 0;line-height:1.4}
+.pol::after{content:"♥";position:absolute;top:-10px;right:-8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.add-photo{display:flex;gap:10px;align-items:center;margin:0 0 16px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(8,5,25,.88);display:grid;place-items:center;padding:20px}
+.lbin{max-width:min(900px,100%);max-height:100%;display:grid;gap:12px;justify-items:center}
+.lbin img{max-width:100%;max-height:72vh;border-radius:14px;box-shadow:var(--shadow)}
+.lbrow{display:flex;gap:10px;width:min(560px,100%);flex-wrap:wrap;justify-content:center}
+.lbrow input{flex:1 1 220px}
+.lbnav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.lbnav.prev{left:14px}.lbnav.next{right:14px}
+.lbx{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+
+/* moods */
+.now{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.nowc{border-radius:var(--r);padding:20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;border:1px solid var(--line);position:relative;overflow:hidden}
+.nowc.Aidan{background:linear-gradient(135deg,rgba(106,168,255,.30),rgba(106,168,255,.06))}
+.nowc.Olivia{background:linear-gradient(135deg,rgba(197,139,255,.32),rgba(197,139,255,.06))}
+.nowc .em{font-size:58px;line-height:1;grid-row:span 3}
+.nowc .nm{font-weight:800;color:var(--mute);font-size:14px}
+.nowc .fe{font-size:26px;font-weight:900;line-height:1.15}
+.nowc .nt{color:var(--ink);opacity:.9;font-size:15px}
+.nowc .tm{color:var(--mute);font-size:13px;grid-column:2}
+@media(max-width:640px){.now{grid-template-columns:1fr}}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:380px;overflow:auto;padding:4px 4px 8px;margin:0 -4px}
+.emo button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);border-radius:16px;padding:10px 6px;cursor:pointer;display:grid;justify-items:center;gap:2px;transition:transform .12s,border-color .15s,background .15s;font-weight:800;font-size:14px}
+.emo button span{font-size:28px;line-height:1.1}
+.emo button:hover{transform:translateY(-2px);border-color:var(--purple)}
+.emo button.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(140,90,255,.45)}
+.send{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+.emotools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.emotools input{flex:1 1 200px;min-height:42px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feed li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);border-left:4px solid var(--c)}
+.feed .e{font-size:30px;text-align:center}
+.feed small{display:block;color:var(--mute);font-size:13px}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:20px}
+.x:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+/* day tracker */
+.dayhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dayhead input{width:auto;min-height:42px}
+.dayhead .lbl{font-weight:900;font-size:18px;margin-right:auto}
+.circle{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:18px;font-weight:900}
+.circle:hover{border-color:var(--purple)}
+.evform{display:grid;grid-template-columns:140px 1fr auto;gap:10px;align-items:end}
+@media(max-width:560px){.evform{grid-template-columns:1fr}}
+.tl{list-style:none;margin:18px 0 0;padding:0 0 0 22px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--grad);opacity:.6}
+.tl li{position:relative;padding:10px 14px;margin:0 0 10px;border-radius:16px;background:rgba(255,255,255,.06);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.tl li::before{content:"♥";position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--c)}
+.tl .t{font-weight:900;font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
+.tl small{display:block;color:var(--mute);font-size:12.5px}
+.empty{color:var(--mute);padding:14px 4px;font-weight:600}
+.filter{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:14px;color:var(--mute)}
+.filter button.on{background:var(--card2);color:var(--ink);border-color:var(--purple)}
+
+/* wishes */
+.wl.Aidan{border-top:4px solid var(--aidan)}.wl.Olivia{border-top:4px solid var(--olivia)}
+.wform{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.wform .full{grid-column:1/-1}
+.wlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wlist li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:rgba(255,255,255,.06)}
+.wlist .ic{font-size:26px;text-align:center}
+.wlist strong{font-size:16px}
+.wlist small{display:block;color:var(--mute);font-size:13.5px}
+.wlist li.done{opacity:.6}
+.wlist li.done strong{text-decoration:line-through}
+.wact{display:flex;gap:6px;align-items:center}
+.did{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:800;font-size:13px;white-space:nowrap}
+.did:hover{border-color:var(--pink)}
+.did.yes{background:linear-gradient(135deg,#ff7ad9,#b36bff);border-color:transparent;color:#fff}
+
+footer{text-align:center;color:var(--mute);padding:10px 0 40px;font-size:14px}
+footer button{margin:0 4px}
+
+/* bursts & toast */
+.burst{position:fixed;pointer-events:none;z-index:40;font-size:22px;animation:burst 1s ease-out forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot));opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:rgba(40,28,100,.96);border:1px solid var(--line);padding:12px 20px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1}
+dialog{border:1px solid var(--line);border-radius:24px;background:#1f1758;color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(8,5,25,.7)}
+dialog h3{font-size:20px}
+.drow{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sky{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div class="gate" id="gate" hidden>
+  <div class="gcard">
+    <div class="bigheart">💜</div>
+    <h1 class="script">Aidan &amp; Olivia</h1>
+    <p>Our little corner of the internet. Who's here?</p>
+    <div class="who" id="whoPick"><button data-p="Aidan">💙 Aidan</button><button data-p="Olivia">💜 Olivia</button></div>
+    <form id="keyForm">
+      <label id="keyLabel">Secret key<input id="key" type="password" autocomplete="current-password" placeholder="Paste our secret key" spellcheck="false"></label>
+      <button class="btn full" id="unlock">Unlock ♥</button>
+      <div class="err" id="gateErr" role="alert"></div>
+    </form>
+    <details><summary>Where's the key?</summary>Aidan made it on GitHub (a fine-grained token that can only open our private photos &amp; notes). Ask him to send it to you privately. You only paste it once on each device.</details>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+<header class="wrap">
+  <h1 class="title script">Aidan<span class="h">♥</span>Olivia</h1>
+  <div class="sub"><button class="days" id="days" title="Set the day we got together">💞 <span id="daysTxt">Set our day</span></button><span class="me">You're <b id="meTag"></b> <button class="ghost" id="swap" style="min-height:30px;padding:0 10px;font-size:13px">switch</button></span></div>
+</header>
+<nav><div class="wrap" style="position:relative"><div class="tabs" id="tabs">
+  <a href="#moods">💖 Moods</a><a href="#day">📅 Our Day</a><a href="#wishes">🎬 Wish Lists</a><a href="#photos">📸 Us</a>
+</div><span class="sync" id="sync"></span></div></nav>
+
+<main class="wrap">
+  <!-- MOODS -->
+  <section id="moods">
+    <h2>💖 <span class="script">How are we feeling?</span></h2>
+    <p class="lead">Tap a feeling to tell each other how you're doing right now.</p>
+    <div class="now" id="now"></div>
+    <div class="cols">
+      <div class="card">
+        <h3>Pick a feeling</h3>
+        <div class="emotools"><input id="emoSearch" type="search" placeholder="Search 50 feelings…" aria-label="Search feelings"></div>
+        <div class="emo" id="emo" role="group" aria-label="Feelings"></div>
+        <form class="send" id="moodForm"><input id="moodNote" maxlength="140" placeholder="Add a little note (optional)" aria-label="Note"><button class="btn" id="moodBtn" disabled>Send 💌</button></form>
+      </div>
+      <div class="card">
+        <h3>Recent feelings</h3>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY TRACKER -->
+  <section id="day">
+    <h2>📅 <span class="script">Our Day</span></h2>
+    <p class="lead">What happened today? Add the time and a quick note so the other one can follow along.</p>
+    <div class="card">
+      <div class="dayhead">
+        <span class="lbl" id="dayLbl">Today</span>
+        <button class="circle" id="dPrev" aria-label="Previous day">‹</button>
+        <input type="date" id="dPick" aria-label="Pick a day">
+        <button class="circle" id="dNext" aria-label="Next day">›</button>
+        <button class="ghost" id="dToday">Today</button>
+      </div>
+      <form class="evform" id="evForm">
+        <label>Time<input type="time" id="evTime" required></label>
+        <label>What happened?<input id="evText" maxlength="200" placeholder="e.g. Aced my circuits quiz 🎉" required></label>
+        <button class="btn">Add ✨</button>
+      </form>
+      <div class="filter" id="evFilter" style="margin-top:16px"><button data-f="all" class="on">Both of us</button><button data-f="Aidan">💙 Aidan</button><button data-f="Olivia">💜 Olivia</button></div>
+      <ul class="tl" id="tl"></ul>
+    </div>
+  </section>
+
+  <!-- WISH LISTS -->
+  <section id="wishes">
+    <h2>🎬 <span class="script">Wish Lists</span></h2>
+    <p class="lead">Movies, shows and games you wish the other one would try. Tick them off together!</p>
+    <div class="cols" id="wcols"></div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="photos">
+    <h2>📸 <span class="script">Us</span></h2>
+    <p class="lead">Our favorite moments. Tap a photo to see it big or change its caption.</p>
+    <div class="add-photo"><label class="btn" style="cursor:pointer">＋ Add a photo<input type="file" id="upl" accept="image/*" hidden></label><span id="uplMsg" class="lead" style="margin:0"></span></div>
+    <div class="gal" id="gal"></div>
+  </section>
+</main>
+<footer>Made with 💙💜 for Aidan &amp; Olivia · <button class="ghost" id="refresh">Refresh</button><button class="ghost" id="lock">Lock this device</button></footer>
+</div>
+
+<div class="lb" id="lb" hidden>
+  <button class="lbx" id="lbX" aria-label="Close">×</button>
+  <button class="lbnav prev" id="lbP" aria-label="Previous photo">‹</button>
+  <button class="lbnav next" id="lbN" aria-label="Next photo">›</button>
+  <div class="lbin"><img id="lbImg" alt=""><form class="lbrow" id="capForm"><input id="capIn" maxlength="80" aria-label="Caption"><button class="btn">Save caption</button><button type="button" class="ghost" id="delPhoto">Delete photo</button></form></div>
+</div>
+<dialog id="dlgDay"><form method="dialog" id="dayForm"><h3>💞 When did we get together?</h3><label>Our day<input type="date" id="dayIn"></label><div class="drow"><button class="ghost" value="cancel">Cancel</button><button class="btn" value="ok">Save</button></div></form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="couple-api.js"></script>
+<script>
+(() => {
+"use strict";
+const PEOPLE = ["Aidan", "Olivia"];
+const COLOR = { Aidan: "var(--aidan)", Olivia: "var(--olivia)" };
+const HEART = { Aidan: "💙", Olivia: "💜" };
+/* 50 feelings, drawn from the Feelings Wheel: joyful, peaceful, loving, then the harder ones */
+const EMOTIONS = [
+  ["Happy","😊"],["Joyful","😄"],["Excited","🤩"],["Loved","🥰"],["Loving","❤️"],["Grateful","🙏"],["Content","😌"],["Peaceful","🕊️"],["Proud","🏆"],["Hopeful","🌈"],
+  ["Playful","😜"],["Silly","🤪"],["Confident","😎"],["Inspired","💡"],["Curious","🧐"],["Amused","😂"],["Relieved","😮‍💨"],["Romantic","😘"],["Affectionate","🤗"],["Safe","🏡"],
+  ["Calm","🧘"],["Energetic","⚡"],["Motivated","💪"],["Optimistic","☀️"],["Nostalgic","📼"],["Surprised","😲"],["Amazed","🤯"],["Shy","🙈"],["Missing you","💌"],["Bored","😑"],
+  ["Tired","😴"],["Exhausted","🥱"],["Sad","😢"],["Lonely","🥺"],["Anxious","😰"],["Nervous","😬"],["Stressed","😫"],["Overwhelmed","🌊"],["Worried","😟"],["Frustrated","😤"],
+  ["Annoyed","🙄"],["Angry","😠"],["Jealous","😒"],["Insecure","🫣"],["Embarrassed","😳"],["Guilty","😓"],["Disappointed","😞"],["Confused","😕"],["Hurt","💔"],["Scared","😨"]
+];
+const EMO = Object.fromEntries(EMOTIONS);
+const TYPES = { movie: ["🎬","Movie"], show: ["📺","Show"], game: ["🎮","Game"], other: ["💫","Something else"] };
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parseYmd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const other = p => p === "Aidan" ? "Olivia" : "Aidan";
+function ago(ts) {
+  const s = Math.max(0, (Date.now() - ts) / 1000);
+  if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago";
+  if (s < 86400) return Math.floor(s / 3600) + " h ago";
+  return new Date(ts).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+const fmtTime = t => { const [h, m] = t.split(":").map(Number); const d = new Date(); d.setHours(h, m); return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
+
+let S = null, me = null, pick = null, day = ymd(new Date()), evFilter = "all", lbIdx = -1, busy = false;
+try { me = localStorage.getItem("us-me"); } catch (e) {}
+if (!PEOPLE.includes(me)) me = null;
+
+/* ---------- hearts ---------- */
+(function sky() {
+  const H = ["💙","💜","💗","💖","💕","🩵","💞"], el = $("#sky");
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement("i");
+    h.textContent = H[i % H.length];
+    h.style.left = (Math.random() * 100) + "%";
+    h.style.fontSize = (14 + Math.random() * 22) + "px";
+    h.style.animationDuration = (12 + Math.random() * 14) + "s";
+    h.style.animationDelay = (-Math.random() * 20) + "s";
+    el.appendChild(h);
+  }
+})();
+function burst(x, y, set) {
+  const H = set || ["💙","💜","💖","💗","💕"];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("span"); s.className = "burst";
+    s.textContent = H[i % H.length];
+    const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 90;
+    s.style.left = x + "px"; s.style.top = y + "px";
+    s.style.setProperty("--dx", Math.cos(a) * r + "px"); s.style.setProperty("--dy", Math.sin(a) * r - 30 + "px");
+    s.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+const burstAt = el => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); };
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200); }
+const sync = t => { $("#sync").textContent = t; };
+
+/* ---------- lock screen ---------- */
+function showGate(msg) {
+  $("#app").hidden = true; $("#gate").hidden = false;
+  document.querySelectorAll("#whoPick button").forEach(b => b.classList.toggle("on", b.dataset.p === me));
+  const connected = CoupleAPI.isConnected();
+  $("#keyLabel").hidden = connected; $("#unlock").textContent = connected ? "Come in ♥" : "Unlock ♥";
+  $("#gateErr").textContent = msg || "";
+}
+$("#whoPick").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  me = b.dataset.p; try { localStorage.setItem("us-me", me); } catch (er) {}
+  document.querySelectorAll("#whoPick button").forEach(x => x.classList.toggle("on", x === b));
+  burstAt(b);
+});
+$("#keyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!me) { $("#gateErr").textContent = "Tap your name first 💕"; return; }
+  const btn = $("#unlock"); btn.disabled = true; $("#gateErr").textContent = "";
+  try {
+    if (!CoupleAPI.isConnected()) await CoupleAPI.connect($("#key").value);
+    $("#key").value = "";
+    await start();
+  } catch (er) { $("#gateErr").textContent = er.message || "Something went wrong."; }
+  btn.disabled = false;
+});
+
+/* ---------- data ---------- */
+async function start() {
+  sync("Loading…");
+  S = await CoupleAPI.load();
+  $("#gate").hidden = true; $("#app").hidden = false;
+  renderAll(); sync(CoupleAPI.demo ? "Demo · saved in this browser" : "Synced ♥");
+}
+async function change(fn, msg, okMsg) {
+  if (busy) { toast("One sec, still saving…"); return false; }
+  busy = true; sync("Saving…");
+  try { S = await CoupleAPI.update(fn, msg); renderAll(); sync("Saved ♥"); if (okMsg) toast(okMsg); return true; }
+  catch (e) { sync("Not saved"); toast(e.message || "Couldn't save."); if (e.status === 401) { CoupleAPI.disconnect(); showGate(e.message); } return false; }
+  finally { busy = false; }
+}
+async function refresh(quiet) {
+  if (busy || !S) return;
+  const a = document.activeElement;
+  if (quiet && a && a.matches && a.matches("main input:not([type=file]), main textarea") && a.value) return;   // don't redraw while typing
+  try { const n = await CoupleAPI.load(); if (JSON.stringify(n) !== JSON.stringify(S)) { S = n; renderAll(); } sync("Synced ♥"); }
+  catch (e) { sync("Offline?"); if (e.status === 401) { CoupleAPI.disconnect(); showGate(e.message); } }
+}
+setInterval(() => { if (!document.hidden && !$("#app").hidden) refresh(true); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#app").hidden) refresh(true); });
+
+/* ---------- render ---------- */
+function renderAll() { renderHeader(); renderNow(); renderEmo(); renderFeed(); renderDay(); renderWishes(); renderGallery(); }
+function renderHeader() {
+  const t = $("#meTag"); t.textContent = me; t.className = me;
+  if (S.together) {
+    const n = Math.floor((parseYmd(ymd(new Date())) - parseYmd(S.together)) / 864e5);
+    $("#daysTxt").textContent = n >= 0 ? n.toLocaleString() + " days together" : "Set our day";
+  } else $("#daysTxt").textContent = "Set our day";
+}
+function latest(p) { return S.reactions.filter(r => r.who === p).sort((a, b) => b.at - a.at)[0]; }
+function renderNow() {
+  $("#now").innerHTML = PEOPLE.map(p => {
+    const r = latest(p);
+    return `<div class="nowc ${p}"><div class="em">${r ? esc(r.emoji) : HEART[p]}</div><div class="nm">${esc(p)} is feeling</div>
+      <div class="fe">${r ? esc(r.feeling) : "…no update yet"}</div>${r && r.note ? `<div class="nt">“${esc(r.note)}”</div>` : ""}
+      <div class="tm">${r ? ago(r.at) : ""}</div></div>`;
+  }).join("");
+}
+function renderEmo() {
+  const q = $("#emoSearch").value.trim().toLowerCase();
+  $("#emo").innerHTML = EMOTIONS.filter(([n]) => !q || n.toLowerCase().includes(q))
+    .map(([n, e]) => `<button type="button" data-e="${esc(n)}" class="${pick === n ? "on" : ""}" aria-pressed="${pick === n}"><span>${e}</span>${esc(n)}</button>`).join("")
+    || `<div class="empty">No feeling matches that.</div>`;
+  $("#moodBtn").disabled = !pick;
+  $("#moodBtn").textContent = pick ? `Send ${EMO[pick]}` : "Send 💌";
+}
+function renderFeed() {
+  const rows = S.reactions.slice().sort((a, b) => b.at - a.at).slice(0, 25);
+  $("#feed").innerHTML = rows.map(r => `<li style="--c:${COLOR[r.who] || "var(--purple)"}"><div class="e">${esc(r.emoji)}</div>
+    <div><strong>${esc(r.who)}</strong> felt <strong>${esc(r.feeling)}</strong>${r.note ? `<small>“${esc(r.note)}”</small>` : ""}<small>${ago(r.at)}</small></div>
+    ${r.who === me ? `<button class="x" data-del-r="${esc(r.id)}" aria-label="Remove">×</button>` : "<span></span>"}</li>`).join("")
+    || `<li class="empty" style="border:0;display:block">No feelings shared yet. Be the first 💕</li>`;
+}
+function renderDay() {
+  const today = ymd(new Date());
+  $("#dPick").value = day;
+  const d = parseYmd(day);
+  $("#dayLbl").textContent = day === today ? "Today 💫" : day === ymd(new Date(Date.now() - 864e5)) ? "Yesterday" : d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  $("#dNext").disabled = day >= today;
+  if (!$("#evTime").value) { const n = new Date(); $("#evTime").value = pad(n.getHours()) + ":" + pad(n.getMinutes()); }
+  document.querySelectorAll("#evFilter button").forEach(b => b.classList.toggle("on", b.dataset.f === evFilter));
+  const rows = S.events.filter(x => x.date === day && (evFilter === "all" || x.who === evFilter)).sort((a, b) => a.time.localeCompare(b.time));
+  $("#tl").innerHTML = rows.map(x => `<li style="--c:${COLOR[x.who]}"><span class="t">${esc(fmtTime(x.time))}</span>
+    <div>${esc(x.text)}<small>${HEART[x.who] || ""} ${esc(x.who)}</small></div>
+    ${x.who === me ? `<button class="x" data-del-ev="${esc(x.id)}" aria-label="Remove">×</button>` : "<span></span>"}</li>`).join("")
+    || `<li class="empty" style="background:none;display:block">${day === today ? "Nothing yet today. What's happening? ✨" : "Nothing was added this day."}</li>`;
+}
+function renderWishes() {
+  $("#wcols").innerHTML = PEOPLE.map(p => {
+    const mine = p === me, to = other(p);
+    const list = S.wishes.filter(w => w.from === p).sort((a, b) => (a.done - b.done) || b.at - a.at);
+    return `<div class="card wl ${p}"><h3>${HEART[p]} ${esc(p)} wishes ${esc(to)} would…</h3>
+      ${mine ? `<form class="wform" data-wform><label>Type<select name="type">${Object.entries(TYPES).map(([k, [i, n]]) => `<option value="${k}">${i} ${n}</option>`).join("")}</select></label>
+        <label>Title<input name="title" maxlength="80" placeholder="e.g. The Princess Bride" required></label>
+        <label class="full">Why? (optional)<input name="note" maxlength="140" placeholder="You'll love the ending 😭"></label>
+        <button class="btn full">Add to my wish list 💫</button></form>` : ""}
+      <ul class="wlist">${list.map(w => { const [ic, tn] = TYPES[w.type] || TYPES.other; return `<li class="${w.done ? "done" : ""}">
+        <div class="ic" title="${tn}">${ic}</div><div><strong>${esc(w.title)}</strong>${w.note ? `<small>${esc(w.note)}</small>` : ""}<small>${tn}${w.done ? ` · ${esc(to)} did it! 🎉` : ""}</small></div>
+        <div class="wact">${me === to ? `<button class="did ${w.done ? "yes" : ""}" data-done="${esc(w.id)}">${w.done ? "Done ♥" : "Did it!"}</button>` : ""}${mine ? `<button class="x" data-del-w="${esc(w.id)}" aria-label="Remove">×</button>` : ""}</div></li>`; }).join("")
+        || `<li class="empty" style="background:none;display:block">${mine ? "Add something you'd love " + esc(to) + " to watch or play!" : esc(p) + " hasn't added anything yet."}</li>`}</ul></div>`;
+  }).join("");
+}
+function renderGallery() {
+  const g = $("#gal");
+  g.innerHTML = S.photos.map((p, i) => `<figure class="pol" data-i="${i}" style="--rot:${((i * 37) % 7) - 3}deg"><img alt="${esc(p.caption)}" data-file="${esc(p.file)}"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")
+    || `<div class="empty">No photos yet. Add your first one! 📸</div>`;
+  g.querySelectorAll("img[data-file]").forEach(async img => {
+    try { img.src = await CoupleAPI.photoURL(img.dataset.file); } catch (e) { img.alt = "Couldn't load photo"; }
+  });
+}
+
+/* ---------- moods ---------- */
+$("#emoSearch").addEventListener("input", renderEmo);
+$("#emo").addEventListener("click", e => { const b = e.target.closest("button[data-e]"); if (!b) return; pick = pick === b.dataset.e ? null : b.dataset.e; renderEmo(); });
+$("#moodForm").addEventListener("submit", async e => {
+  e.preventDefault(); if (!pick) return;
+  const r = { id: uid(), who: me, feeling: pick, emoji: EMO[pick], note: $("#moodNote").value.trim(), at: Date.now() };
+  burstAt($("#moodBtn"));
+  if (await change(s => { s.reactions.push(r); if (s.reactions.length > 500) s.reactions = s.reactions.slice(-500); }, `${me} feels ${pick}`, `Sent! ${r.emoji}`)) { pick = null; $("#moodNote").value = ""; renderEmo(); }
+});
+
+/* ---------- day tracker ---------- */
+function setDay(d) { day = d > ymd(new Date()) ? ymd(new Date()) : d; renderDay(); }
+const shift = n => { const d = parseYmd(day); d.setDate(d.getDate() + n); setDay(ymd(d)); };
+$("#dPrev").onclick = () => shift(-1);
+$("#dNext").onclick = () => shift(1);
+$("#dToday").onclick = () => setDay(ymd(new Date()));
+$("#dPick").addEventListener("change", e => { if (e.target.value) setDay(e.target.value); });
+$("#evFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { evFilter = b.dataset.f; renderDay(); } });
+$("#evForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const x = { id: uid(), who: me, date: day, time: $("#evTime").value, text: $("#evText").value.trim(), at: Date.now() };
+  if (!x.text || !x.time) return;
+  if (await change(s => s.events.push(x), `${me} added to ${day}`, "Added ✨")) { $("#evText").value = ""; $("#evTime").value = ""; renderDay(); }
+});
+
+/* ---------- wishes ---------- */
+$("#wcols").addEventListener("submit", async e => {
+  const f = e.target.closest("form[data-wform]"); if (!f) return; e.preventDefault();
+  const w = { id: uid(), from: me, type: f.elements.type.value, title: f.elements.title.value.trim(), note: f.elements.note.value.trim(), done: false, at: Date.now() };
+  if (!w.title) return;
+  burstAt(f.querySelector(".btn"));
+  await change(s => s.wishes.push(w), `${me} added a wish`, "Added to your wish list 💫");
+});
+
+/* ---------- clicks (delete / done / photos) ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); const d = b ? b.dataset : {};
+  if (d.delR) await change(s => { s.reactions = s.reactions.filter(x => x.id !== d.delR); }, "Remove feeling", "Removed");
+  else if (d.delEv) await change(s => { s.events = s.events.filter(x => x.id !== d.delEv); }, "Remove event", "Removed");
+  else if (d.delW) { if (confirm("Remove this from your wish list?")) await change(s => { s.wishes = s.wishes.filter(x => x.id !== d.delW); }, "Remove wish", "Removed"); }
+  else if (d.done) { const r = b.getBoundingClientRect(); const was = (S.wishes.find(x => x.id === d.done) || {}).done;
+    if (await change(s => { const w = s.wishes.find(x => x.id === d.done); if (w) { w.done = !w.done; w.doneAt = Date.now(); } }, "Wish done", was ? null : "Yay! 🎉") && !was) burst(r.left + r.width / 2, r.top + r.height / 2, ["🎉","💖","✨","💜","💙"]); }
+  const fig = e.target.closest(".pol"); if (fig) openLb(+fig.dataset.i);
+});
+
+/* ---------- header bits ---------- */
+$("#days").onclick = () => { $("#dayIn").value = S.together || ""; $("#dlgDay").showModal(); };
+$("#dlgDay").addEventListener("close", () => { if ($("#dlgDay").returnValue === "ok" && $("#dayIn").value) change(s => { s.together = $("#dayIn").value; }, "Set our day", "Saved our day 💞"); });
+$("#swap").onclick = () => { me = other(me); try { localStorage.setItem("us-me", me); } catch (e) {} renderAll(); toast("Hi " + me + " " + HEART[me]); };
+$("#refresh").onclick = () => refresh(false).then(() => toast("Up to date ♥"));
+$("#lock").onclick = () => { if (confirm("Lock this device? You'll need the secret key again.")) { CoupleAPI.disconnect(); showGate(); } };
+$("#tabs").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { document.querySelectorAll("#tabs a").forEach(x => x.classList.toggle("on", x === a)); } });
+
+/* ---------- photos ---------- */
+function resize(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("Couldn't read that image.")), "image/jpeg", 0.84);   // re-encoding also drops location data
+    };
+    img.onerror = () => rej(new Error("That file isn't a photo I can read."));
+    img.src = url;
+  });
+}
+$("#upl").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const caption = (prompt("Give it a cute caption 💕", "") || "").trim().slice(0, 80) || "Us 💜";
+  $("#uplMsg").textContent = "Uploading… 💫";
+  try {
+    const blob = await resize(f), file = "photos/" + uid() + ".jpg";
+    await CoupleAPI.uploadPhoto(file, blob);
+    await change(s => s.photos.unshift({ id: uid(), file, caption, by: me }), "Add photo", "Photo added 📸");
+  } catch (er) { toast(er.message || "Upload failed."); }
+  $("#uplMsg").textContent = "";
+});
+async function openLb(i) {
+  lbIdx = i; const p = S.photos[i]; if (!p) return;
+  $("#lb").hidden = false; $("#lbImg").alt = p.caption; $("#capIn").value = p.caption;
+  try { $("#lbImg").src = await CoupleAPI.photoURL(p.file); } catch (e) {}
+}
+const closeLb = () => { $("#lb").hidden = true; lbIdx = -1; };
+$("#lbX").onclick = closeLb;
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+$("#lbP").onclick = () => openLb((lbIdx - 1 + S.photos.length) % S.photos.length);
+$("#lbN").onclick = () => openLb((lbIdx + 1) % S.photos.length);
+document.addEventListener("keydown", e => { if ($("#lb").hidden) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") $("#lbP").click(); if (e.key === "ArrowRight") $("#lbN").click(); });
+$("#capForm").addEventListener("submit", async e => {
+  e.preventDefault(); const p = S.photos[lbIdx]; if (!p) return; const cap = $("#capIn").value.trim().slice(0, 80);
+  await change(s => { const x = s.photos.find(y => y.id === p.id); if (x) x.caption = cap; }, "Edit caption", "Caption saved 💕");
+});
+$("#delPhoto").onclick = async () => {
+  const p = S.photos[lbIdx]; if (!p || !confirm("Delete this photo for both of you?")) return;
+  closeLb();
+  try { await CoupleAPI.deletePhoto(p.file); } catch (e) {}
+  await change(s => { s.photos = s.photos.filter(x => x.id !== p.id); }, "Remove photo", "Photo removed");
+};
+
+/* ---------- go ---------- */
+if (CoupleAPI.isConnected() && me) start().catch(e => { if (e.status === 401) CoupleAPI.disconnect(); showGate(e.message); });
+else showGate();
+})();
+</script>
+</body>
+</html>
